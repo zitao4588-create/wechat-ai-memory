@@ -1,0 +1,29 @@
+{
+  "rclone_remote": "gdrive:WeChat-AI-Memory",
+  "rolling_hours": 48,
+  "daily_retention_days": 90,
+  "unread_max_age_days": 14,
+  "redact_pii": true,
+  "ignore_official_accounts": true,
+  "excluded_contacts": [
+    "微信支付",
+    "微信团队"
+  ],
+  "excluded_groups": [],
+  "include_only_groups": [],
+  "priority_keywords": [
+    "@",
+    "明天",
+    "周",
+    "点",
+    "确认",
+    "合同",
+    "发票",
+    "会议",
+    "截止"
+  ],
+  "max_messages_per_group": 60,
+  "max_messages_per_dm": 40,
+  "max_rolling_chars": 90000,
+  "local_staging_dir": "~/.local/share/wechat-ai-memory/out"
+}

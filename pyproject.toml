@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wechat-ai-memory"
+version = "0.1.0"
+description = "Turn macOS WeChat 4.x local history, voices, images, files, and transfers into an inline context-first memory hub for ChatGPT Dot, Gemini, and local AI agents."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "GPL-3.0-or-later"}
+authors = [
+  {name = "wechat-ai-memory contributors"},
+]
+keywords = ["wechat", "ai-memory", "chatgpt", "gemini", "whisper", "ocr", "google-drive", "macos"]
+dependencies = [
+  "wechat-mcp",
+  "pilk",
+]
+
+[project.scripts]
+wechat-memory-sync = "wechat_ai_memory.drive_sync:main"
+wechat-memory-daily = "wechat_ai_memory.daily_archive:main"
+wechat-memory-export = "wechat_ai_memory.unified_export:main"
+wechat-memory-enrich = "wechat_ai_memory.deep_enrich:main"
+wechat-memory-voices = "wechat_ai_memory.transcribe_voices:main"
+wechat-memory-ocr = "wechat_ai_memory.ocr_images:main"
+wechat-memory-files = "wechat_ai_memory.cache_files:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

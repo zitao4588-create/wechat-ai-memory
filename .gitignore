@@ -1,0 +1,33 @@
+# Secrets & Local Configuration
+.env
+.env.*
+config.json
+keys.json
+*.key
+*.pem
+
+# Local Databases, Caches & Staging Outputs
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+out/
+tmp_*
+models/
+*.bin
+*.log
+state.json
+
+# Python / Packaging
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# macOS
+.DS_Store

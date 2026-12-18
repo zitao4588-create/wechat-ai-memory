@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.wechat-ai-memory.daily-archive</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__PYTHON_BIN__</string>
+    <string>-m</string>
+    <string>wechat_ai_memory.daily_archive</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>__HOME__</string>
+    <key>WECHAT_DB_DIR</key>
+    <string>__WECHAT_DB_DIR__</string>
+    <key>WECHAT_WXID</key>
+    <string>__WECHAT_WXID__</string>
+    <key>PATH</key>
+    <string>__BIN_PATH__</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>3</integer>
+    <key>Minute</key>
+    <integer>30</integer>
+  </dict>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>Nice</key>
+  <integer>15</integer>
+  <key>StandardOutPath</key>
+  <string>__DATA_DIR__/daily-archive.log</string>
+  <key>StandardErrorPath</key>
+  <string>__DATA_DIR__/daily-archive.log</string>
+</dict>
+</plist>
