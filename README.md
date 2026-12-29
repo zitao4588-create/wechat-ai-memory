@@ -1,6 +1,6 @@
 # wechat-ai-memory
 
-**把 macOS 微信 4.x（多年百万级历史 + 语音 / 图片 / 文档 / 转账 / 合并转发）变成 ChatGPT Dot、Gemini App 与本地 Agent 共享的实时外脑。**
+**把 macOS 微信 4.x（多年百万级历史 + 语音 / 图片 / 文档 / 转账 / 合并转发）整理成 ChatGPT Dot、Gemini App、Obsidian 与本地 AI Agent 共享的实时外脑。**
 
 ![wechat-ai-memory 封面](./docs/assets/hero-cover.png)
 
@@ -94,7 +94,7 @@ curl -fSL -C - \
    wechat-mcp keys --shadow-bootstrap --timeout 180
    wechat-mcp doctor --json
    ```
-3. 运行 `rclone config` 配置名为 `gdrive` 的 Google Drive 远端（**强烈建议用自建 GCP OAuth 并切到 `Publish App`，避免官方共享 ID 403 限流及测试模式 7 天自动过期**，详情见 [`docs/SOP.md`](./docs/SOP.md#四配置-google-driverclone-关键避坑)）。
+3. 配置同步目标（**国内推荐直接将 `rclone_remote` 填为本地 Obsidian 目录或 WebDAV；若用 Google Drive，请务必用自建 GCP OAuth 并切到 `Publish App`，避免 403 限流和 7 天过期**，详情见 [`docs/SOP.md`](./docs/SOP.md#四配置同步目标google-drive-或国内纯本地--webdav)）。
 4. 复制并编辑配置：
    ```bash
    mkdir -p ~/.config/wechat-ai-memory
@@ -116,7 +116,19 @@ export WECHAT_MEMORY_PYTHON="$(which python)"
 
 ---
 
-## Google Drive 产物目录结构
+## 国内零梯子用法（纯本地 / Obsidian / 国产 AI）
+
+不依赖 Google Drive 或海外大模型订阅也能直接跑完整条流水线：
+
+1. **纯本地 / Obsidian 目录同步**：在 `~/.config/wechat-ai-memory/config.json` 中直接将 `rclone_remote` 填为本地目录路径（如 `~/Documents/Obsidian/WeChat-AI-Memory` 或 iCloud Drive 目录），无需配置 GCP OAuth，`launchd` 每 15 分钟自动将最新动态、语音转写与 OCR 结果增量写入该目录。
+2. **国内网盘 / NAS 同步**：也可通过 `rclone config` 指向 **WebDAV（坚果云 / Alist / 自建 NAS）**，写法与 `gdrive:WeChat-AI-Memory` 完全一致。
+3. **直接接入国内与本地 AI 工具**：
+   - **Obsidian + Copilot / Cursor / Trae / Claude Code**：直接打开生成的 `chats/`、`archive/` 与 `daily/` 标准 Markdown，零云端上传即可跨年深搜；
+   - **Cherry Studio / 腾讯 ima / 飞书知识库 / Kimi**：直接导入导出的单人/群 `chats/<会话>.md` 或专题总账，即可追问历史承诺、报价截图与语音要点。
+
+---
+
+## 输出目录结构（云端 / 本地一致）
 
 ```text
 WeChat-AI-Memory/
@@ -149,8 +161,9 @@ WeChat-AI-Memory/
 
 ---
 
-## 安全声明与开源协议
+## 安全声明、开源协议与 1v1 私有化咨询
 
 1. **合规与隐私边界**：本项目仅作用于你**本机自有微信数据**的只读个人备份与检索，严禁用于未经授权采集他人数据；仓库内示例均已完全脱敏，默认配置开启 PII 脱敏。
 2. **开源协议**：因核心依赖 [`Popcornnnnnnnn/wechat-mcp`](https://github.com/Popcornnnnnnnn/wechat-mcp) 采用 GNU GPL v3 协议，本仓库同样遵循 **[GPL-3.0](./LICENSE)** 开源协议。
-3. **致谢上游**：感谢 [`wechat-mcp`](https://github.com/Popcornnnnnnnn/wechat-mcp)、[`whisper.cpp`](https://github.com/ggml-org/whisper.cpp)、[`pilk`](https://github.com/foyoux/pilk) 与 [`rclone`](https://rclone.org/) 提供的优秀底层能力。
+3. **1v1 私有化架构与落地咨询（可选）**：代码与 SOP 完全开源免费；如果你是高管、一人公司主理人或重度微信业务方，希望跳过终端、权限、语音批处理与专属 Prompt 调优，直接落地属于自己的「微信 + 个人知识库 AI 记忆底座」，欢迎通过本仓库 **GitHub Discussions** 或作者主页渠道留言预约。
+4. **致谢上游**：感谢 [`wechat-mcp`](https://github.com/Popcornnnnnnnn/wechat-mcp)、[`whisper.cpp`](https://github.com/ggml-org/whisper.cpp)、[`pilk`](https://github.com/foyoux/pilk) 与 [`rclone`](https://rclone.org/) 提供的优秀底层能力。

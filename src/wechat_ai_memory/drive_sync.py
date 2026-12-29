@@ -357,7 +357,7 @@ def auto_ocr_recent_images(
         ocr_res = VisionOCRBackend(batch_size=25, timeout_seconds=90).extract_batch(
             [rec[1] for rec in decoded_records]
         )
-        remote = str(sync_cfg["rclone_remote"]).rstrip("/") + "/media/images"
+        remote = paths.resolve_rclone_target(str(sync_cfg["rclone_remote"]), "media/images", ensure_local_dir=True)
         subprocess.run(
             [RCLONE_BIN, "copy", str(TMP_SYNC_IMG_DIR), remote, "--transfers", "4", "--checkers", "4"],
             check=True,
@@ -591,7 +591,7 @@ def auto_cache_and_upload_recent_files(
     if not targets:
         return 0
 
-    remote_base = str(sync_cfg["rclone_remote"]).rstrip("/") + "/media/files"
+    remote_base = paths.resolve_rclone_target(str(sync_cfg["rclone_remote"]), "media/files", ensure_local_dir=True)
     CACHE_DB.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(CACHE_DB), timeout=30)
     processed = 0
@@ -1078,7 +1078,7 @@ def render_guide_markdown(cfg: Dict[str, Any], now_dt: datetime) -> str:
             "# 微信消息同步说明（跨 AI 读取入口）",
             "",
             f"- **最近更新**：`{now_dt.strftime('%Y-%m-%d %H:%M:%S %z')}`",
-            "- **Google Drive 路径**：`gdrive:WeChat-AI-Memory/`（见你的 `config.json` 中 `rclone_remote`）",
+            "- **同步目标路径**：由 `config.json` 中 `rclone_remote` 决定（支持 Google Drive、WebDAV/坚果云或本地 Obsidian 目录）",
             "- **双视图与媒体全量目录结构**：",
             "  - `00-微信最新动态（近48小时）.md`：每 15 分钟自动刷新，遇新语音自动触发本机瞬时转写、遇新图自动 Vision OCR、遇新文件自动抽正文并上传 `media/`，全部直接内联上下文。",
             "  - `archive/00-历史归档总索引.md` 与 `archive/YYYY/YYYY-MM.md`：按全局时间线（2019–2026）按月串联（每日 03:30 自动追更当月，每周日全量刷新总索引），全要素内联在原消息中。",
@@ -1483,17 +1483,22 @@ def main() -> int:
     prune_local_daily(daily_dir, int(sync_cfg.get("daily_retention_days", 90)), now_dt)
 
     if not args.dry_run:
-        remote = str(sync_cfg["rclone_remote"])
-        try:
-            subprocess.run(
-                [RCLONE_BIN, "copy", str(out_dir), remote, "--checksum", "--transfers", "4", "--checkers", "4"],
-                check=True, capture_output=True, text=True,
-            )
-        except subprocess.CalledProcessError as exc:
-            reason = next((code for code in ("invalid_grant", "rateLimitExceeded", "429", "403", "quotaExceeded")
-                           if code in (exc.stderr or "")), "copy_failed")
-            print(json.dumps({"status": "upload_failed", "at": now_dt.isoformat(), "reason": reason}), file=sys.stderr)
-            return 1
+        remote = paths.resolve_rclone_target(str(sync_cfg["rclone_remote"]), ensure_local_dir=True)
+        same_local_dir = (
+            paths.is_local_rclone_target(str(sync_cfg["rclone_remote"]))
+            and Path(remote).resolve() == out_dir.resolve()
+        )
+        if not same_local_dir:
+            try:
+                subprocess.run(
+                    [RCLONE_BIN, "copy", str(out_dir), remote, "--checksum", "--transfers", "4", "--checkers", "4"],
+                    check=True, capture_output=True, text=True,
+                )
+            except subprocess.CalledProcessError as exc:
+                reason = next((code for code in ("invalid_grant", "rateLimitExceeded", "429", "403", "quotaExceeded")
+                               if code in (exc.stderr or "")), "copy_failed")
+                print(json.dumps({"status": "upload_failed", "at": now_dt.isoformat(), "reason": reason}), file=sys.stderr)
+                return 1
         state["last_uploaded_at"] = now_dt.isoformat()
 
     STATE_PATH.parent.mkdir(parents=True, exist_ok=True)

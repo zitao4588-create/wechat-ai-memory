@@ -32,3 +32,28 @@ WHISPER_CLI = (
 PYMUPDF_BIN = os.environ.get("PYMUPDF_BIN") or shutil.which("pymupdf") or "pymupdf"
 TEXTUTIL_BIN = os.environ.get("TEXTUTIL_BIN") or shutil.which("textutil") or "/usr/bin/textutil"
 TMP_ROOT = Path(tempfile.gettempdir())
+
+
+def is_local_rclone_target(raw: str) -> bool:
+    """Return True when rclone_remote points to a local filesystem path instead of a remote:path."""
+    value = (raw or "").strip()
+    return bool(value) and ":" not in value
+
+
+def resolve_rclone_target(raw: str, subpath: str = "", *, ensure_local_dir: bool = False) -> str:
+    """Resolve either an rclone remote (e.g. gdrive:Dir) or a local path (e.g. ~/Obsidian/WeChat)."""
+    value = (raw or "").strip().rstrip("/")
+    sub = subpath.strip("/")
+    if not value:
+        base = OUT_DIR_DEFAULT
+        target = base / sub if sub else base
+        if ensure_local_dir:
+            target.mkdir(parents=True, exist_ok=True)
+        return str(target)
+    if is_local_rclone_target(value):
+        base = Path(value).expanduser()
+        target = base / sub if sub else base
+        if ensure_local_dir:
+            target.mkdir(parents=True, exist_ok=True)
+        return str(target)
+    return f"{value}/{sub}" if sub else value

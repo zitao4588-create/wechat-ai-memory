@@ -984,7 +984,7 @@ def main() -> int:
     fav_mom_stats = write_favorites_and_moments(work_dir, mcp_cfg.decrypted_dir)
 
     if args.upload:
-        remote = str(sync_cfg["rclone_remote"]).rstrip("/")
+        remote = paths.resolve_rclone_target(str(sync_cfg["rclone_remote"]), ensure_local_dir=True)
         subprocess.run(
             [RCLONE_BIN, "copy", "--checksum", str(work_dir), remote, "--transfers", "6", "--checkers", "8"],
             check=True,

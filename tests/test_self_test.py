@@ -12,7 +12,7 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from wechat_ai_memory import drive_sync
+from wechat_ai_memory import drive_sync, paths
 
 TZ_SH = timezone(timedelta(hours=8))
 
@@ -60,10 +60,21 @@ def test_no_personal_identifiers_in_repo() -> None:
                 assert token not in txt, f"Found forbidden token {token!r} in {p}"
 
 
+def test_resolve_rclone_target() -> None:
+    assert paths.is_local_rclone_target("~/Documents/WeChat-AI-Memory") is True
+    assert paths.is_local_rclone_target("/tmp/wechat-memory-demo") is True
+    assert paths.is_local_rclone_target("gdrive:WeChat-AI-Memory") is False
+    assert paths.resolve_rclone_target("gdrive:WeChat-AI-Memory/", "media/images") == "gdrive:WeChat-AI-Memory/media/images"
+    local_resolved = paths.resolve_rclone_target("~/Documents/WeChat-AI-Memory/", "chats")
+    assert local_resolved.endswith("/Documents/WeChat-AI-Memory/chats")
+    assert not local_resolved.startswith("~")
+
+
 def main() -> int:
     assert drive_sync.run_self_test() == 0
     test_first_daily_midnight_rollover()
     test_opus_raw_v1_offset_framing()
+    test_resolve_rclone_target()
     test_no_personal_identifiers_in_repo()
     print("ALL_UNIT_TESTS_PASSED")
     return 0

@@ -122,7 +122,7 @@ def main() -> int:
         return 0
 
     ocr = VisionOCRBackend(batch_size=25, timeout_seconds=90)
-    remote = str(sync_cfg["rclone_remote"]).rstrip("/") + "/media/images"
+    remote = paths.resolve_rclone_target(str(sync_cfg["rclone_remote"]), "media/images", ensure_local_dir=True)
 
     done = 0
     ocr_nonempty = 0

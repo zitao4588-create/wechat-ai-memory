@@ -60,7 +60,15 @@
 
 ---
 
-## 四、配置 Google Drive（`rclone` 关键避坑！）
+## 四、配置同步目标（Google Drive 或国内纯本地 / WebDAV）
+
+### 方案 A：国内零梯子纯本地 / Obsidian / WebDAV（最快，推荐国内用户）
+
+如果你不想配置 Google Cloud / OAuth，可以直接把产物同步到本地目录（例如 Obsidian Vault、iCloud Drive）或支持 WebDAV 的坚果云 / NAS：
+- **纯本地目录**：直接跳过 `rclone config`，在第五步把 `config.json` 里的 `rclone_remote` 改为本地目录路径（例如 `"~/Documents/Obsidian/WeChat-AI-Memory"`），后续可直接在 **Obsidian、Cursor、Trae、Cherry Studio、腾讯 ima、Kimi** 中检索与提问。
+- **WebDAV / 坚果云 / NAS**：运行 `rclone config` 添加 WebDAV remote（例如命名为 `webdav`），将 `rclone_remote` 设为 `"webdav:WeChat-AI-Memory"` 即可。
+
+### 方案 B：Google Drive（适配 ChatGPT Dot 与 Gemini `@Google Drive`）
 
 > [!CAUTION]
 > **避坑必看：千万不要直接用 `rclone` 默认共享 Client ID，也不要把自建 GCP OAuth 留在「测试（Testing）」状态！**

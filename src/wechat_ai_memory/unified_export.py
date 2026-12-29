@@ -801,18 +801,19 @@ def main() -> int:
     shutil.rmtree(raw_chat, ignore_errors=True)
 
     if args.upload:
-        remote = str(sync_cfg["rclone_remote"]).rstrip("/")
+        raw_remote = str(sync_cfg["rclone_remote"])
         for sub in ("archive", "chats"):
             sub_dir = work_dir / sub
             if sub_dir.is_dir() and any(sub_dir.rglob("*.md")):
+                target = paths.resolve_rclone_target(raw_remote, sub, ensure_local_dir=True)
                 subprocess.run(
-                    [RCLONE_BIN, "copy", "--checksum", str(sub_dir), f"{remote}/{sub}", "--transfers", "4", "--checkers", "6"],
+                    [RCLONE_BIN, "copy", "--checksum", str(sub_dir), target, "--transfers", "4", "--checkers", "6"],
                     check=True,
                     capture_output=True,
                     text=True,
                 )
                 subprocess.run(
-                    [RCLONE_BIN, "check", str(sub_dir), f"{remote}/{sub}", "--one-way", "--checkers", "4", "--fast-list"],
+                    [RCLONE_BIN, "check", str(sub_dir), target, "--one-way", "--checkers", "4", "--fast-list"],
                     check=True, capture_output=True, text=True,
                 )
         shutil.rmtree(work_dir, ignore_errors=True)

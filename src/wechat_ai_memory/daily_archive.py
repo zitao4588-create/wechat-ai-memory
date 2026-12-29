@@ -44,7 +44,7 @@ def main() -> int:
 
     sync_cfg = json.loads(args.config.read_text(encoding="utf-8"))
     mcp_cfg = load_config()
-    remote = str(sync_cfg["rclone_remote"]).rstrip("/")
+    raw_remote = str(sync_cfg["rclone_remote"])
     tmp_unified = paths.DATA_DIR / "tmp_unified"
     tmp_enrich = paths.DATA_DIR / "tmp_enrich"
     report: Dict[str, Any] = {
@@ -76,8 +76,9 @@ def main() -> int:
         for sub, dst in (("file", "media/files"), ("video", "media/videos")):
             src_dir = mcp_cfg.wechat_base_dir / "msg" / sub
             if src_dir.is_dir():
+                target_dst = paths.resolve_rclone_target(raw_remote, dst, ensure_local_dir=True)
                 report["steps"][f"media_{sub}"] = run_step(
-                    [paths.RCLONE_BIN, "copy", str(src_dir), f"{remote}/{dst}", "--transfers", "2", "--checkers", "4"],
+                    [paths.RCLONE_BIN, "copy", str(src_dir), target_dst, "--transfers", "2", "--checkers", "4"],
                     timeout=1800,
                 )
 
