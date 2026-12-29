@@ -1,6 +1,6 @@
 # wechat-ai-memory
 
-**把 7 年 131 万条 macOS 微信历史记录（含语音、截图、文档与转账）变成个人知识库：随时让 AI 查旧事，每天自动同步最新消息与待办。**
+**与 AI 共享你的全部微信记忆（131 万条聊天、2.2 万条语音、截图、文档与转账）：随时问 AI 翻出原话，每天自动同步消息与待办。**
 
 ![wechat-ai-memory 封面](./docs/assets/hero-cover.png)
 
@@ -25,7 +25,7 @@
 
 ![效果对比演示](./docs/assets/dot-demo-redacted.png)
 
-*(除日常随时查旧事和每日同步外，同一套知识库也可直接延伸用于整理客户沟通记录、复盘项目节点或汇总年终工作汇报。)*
+*(除日常让 AI 随时查旧事和每日自动同步防漏回外，同一套记忆底座也可按需延伸用于整理客户沟通记录、项目复盘或构建后续个人知识库。)*
 
 ---
 
@@ -179,5 +179,5 @@ WeChat-AI-Memory/
 
 1. **合规与免责边界**：详见 [DISCLAIMER.md](./DISCLAIMER.md)。本项目仅作用于本机自有数据的只读个人备份与检索，默认开启 PII 脱敏。
 2. **开源协议**：因核心依赖 [`Popcornnnnnnnn/wechat-mcp`](https://github.com/Popcornnnnnnnn/wechat-mcp)（ChatVault MCP）采用 GNU GPL v3 协议，本仓库同样遵循 **[GPL-3.0](./LICENSE)** 开源协议。
-3. **1v1 私有化架构与落地咨询（可选）**：代码与 SOP 完全开源免费；如果你是高管、一人公司主理人或重度微信业务方，希望跳过终端权限、历史语音批处理与提示词调优，直接落地属于自己的「微信历史知识库 + 每日 AI 同步底座」（也可按需延伸至客户复盘与年终汇报整理），欢迎通过本仓库 **GitHub Discussions** 或作者主页留言预约。
+3. **1v1 私有化架构与落地咨询（可选）**：代码与 SOP 完全开源免费；如果你是高管、一人公司主理人或重度微信业务方，希望跳过终端权限、历史语音批处理与提示词调优，直接落地属于自己的「全量微信 AI 记忆 + 每日同步防漏回底座」（也可按需延伸至客户复盘与年终汇报整理），欢迎通过本仓库 **GitHub Discussions** 或作者主页留言预约。
 4. **致谢上游**：感谢 [`ChatVault MCP (wechat-mcp)`](https://github.com/Popcornnnnnnnn/wechat-mcp)、[`whisper.cpp`](https://github.com/ggml-org/whisper.cpp)、[`pilk`](https://github.com/foyoux/pilk) 与 [`rclone`](https://rclone.org/) 提供的优秀底层能力。
